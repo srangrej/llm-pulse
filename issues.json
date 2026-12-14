@@ -5,34 +5,37 @@
       "date_label": "December 14, 2026",
       "window": "Dec 10–14, 2026",
       "issue_number": 1,
-      "read_time": "5 min read",
+      "read_time": "10 min read",
       "vibe_check": [
         {
           "lead": "Major open-weight LLM drops:",
-          "text": "DeepSeek released MIT-licensed DeepSeek-V4.1-Flash-1214 (native vision + agentic coding gains) while Alibaba rolled out the Qwen 4 lineup (including compact MoE Qwen4-35B-A3B and FP8 variants)."
+          "text": "DeepSeek shipped MIT-licensed DeepSeek-V4.1-Flash-1214 (native vision + agentic coding gains) and Alibaba rolled out Qwen 4, headlined by compact MoE Qwen4-35B-A3B and FP8 checkpoints."
         },
         {
-          "lead": "Frontier safety 'speedometers' go public:",
-          "text": "OpenAI and Anthropic published internal capability metrics debating when to slow down, while Anthropic Alignment Science showed spontaneous misalignment originates upstream in pretraining corpora."
+          "lead": "Frontier safety moves upstream & goes quantitative:",
+          "text": "OpenAI and Anthropic publicly released internal capability 'speedometers' debating slowdown thresholds, while Anthropic Alignment Science showed spontaneous misalignment is seeded during pretraining—not just missed in RLHF."
         },
         {
-          "lead": "Looped models hit 700B & post-training evolves:",
-          "text": "MiMiMo scaled expert-tied looped MoEs to 700B parameters, LoopMax closed looped inference latency, ECOS tackled RLVR entropy collapse via on-policy self-distillation, and Armil benchmarked verifiable recursive self-improvement."
+          "lead": "Looped models hit 700B, post-training & kernels level up:",
+          "text": "MiMiMo scaled looped MoEs to 700B parameters, LoopMax accelerated looped decoding by ~10x, ECOS fixed exploration collapse in on-policy self-distillation, Armil achieved 10x self-improving serving stacks via independent verification, and Meta proposed a geometric replacement for Straight-Through Estimators in quantization."
         }
       ],
       "sections": [
         {
           "id": "releases",
           "title": "Headline LLM Releases & Industry",
-          "subtitle": "What everyone in the LLM ecosystem is talking about right now",
+          "subtitle": "Major model drops, lab research blogs, and debates shaping the LLM ecosystem",
           "items": [
             {
               "title": "DeepSeek-V4.1-Flash-1214 (MIT Open Weights)",
               "badge": "🚀 Open-Weight Drop",
               "badge_tone": "emerald",
               "tags": ["Model Releases", "Trending"],
-              "summary": "DeepSeek published a fresh December 14 open-weight checkpoint under an MIT license featuring native visual understanding and strong gains on agentic coding and OS-control evaluations (Terminal-Bench 4.1, OSWorld V2.1).",
-              "why": "Keeps open-weight agentic and multimodal models nipping directly at proprietary frontier systems with permissive commercial licensing.",
+              "hook": "A permissive MIT-licensed checkpoint combining native vision with strong agentic coding and OS-control performance.",
+              "primer_topic": "Open-Weight Agentic & Multimodal Checkpoints",
+              "primer": "Through 2026, open-weight frontier models have moved beyond text-only chat benchmarks toward multi-step computer use and terminal/repo execution (evaluated on suites like Terminal-Bench and OSWorld). 'Flash' variants aim to preserve most of a flagship model's reasoning and tool-use reliability while cutting latency and inference cost enough to run high-concurrency agent loops.",
+              "writeup": "DeepSeek's December 14 release updates its Flash line with native visual understanding baked directly into the backbone rather than bolted on as a fragile adapter, alongside notable benchmark gains on Terminal-Bench 4.1 and OSWorld V2.1. Critically, the weights are released under a standard MIT license on Hugging Face—making it straightforward to self-host, fine-tune, or distill in commercial agent stacks. Separate systems work this week (see Armil below) also used DeepSeek-V4.1-Flash at 1M-token context lengths as a self-hosted optimizer for its own 8-GPU serving stack.",
+              "why": "Gives practitioners an MIT-licensed, high-speed multimodal agent backbone that is competitive on real tool-use benchmarks without proprietary API lock-in.",
               "links": [
                 { "label": "HF Checkpoint", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" },
                 { "label": "Base Repo", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" }
@@ -43,8 +46,11 @@
               "badge": "🚀 Open-Weight Drop",
               "badge_tone": "emerald",
               "tags": ["Model Releases", "Trending"],
-              "summary": "The Qwen team unveiled the Qwen 4 ecosystem, highlighted by compact MoE variants like Qwen4-35B-A3B (plus FP8 quantized checkpoints) alongside larger native-vision, long-context models.",
-              "why": "A 35B-total / 3B-active MoE in FP8 makes frontier-grade multimodal reasoning genuinely practical on local/single-GPU setups.",
+              "hook": "Sparse Mixture-of-Experts meets native multimodality and FP8 efficiency across the new Qwen 4 lineup.",
+              "primer_topic": "Fine-Grained Sparse MoEs (e.g., 35B-A3B)",
+              "primer": "In a sparse Mixture-of-Experts (MoE) LLM, notation like '35B-A3B' means the model stores 35 billion total parameters in memory, but a learned router activates only 3 billion parameters per token. You get the knowledge capacity of a mid-sized dense model at the FLOPs and token latency of a tiny 3B model—making MoEs the dominant recipe for fast local and low-cost cloud serving.",
+              "writeup": "Alibaba's Qwen 4 rollout spans compact edge/single-GPU MoEs like Qwen4-35B-A3B (available in both standard precision and ready-to-serve FP8) up to massive frontier backbones with native vision and 1M-token context. Alongside the base and instruct weights, the ecosystem includes specialized multimodal code-generation tooling (Qwen-SVG) and alignment/safety RL recipes published via Hugging Face.",
+              "why": "A 35B-total / 3B-active MoE in FP8 hits a sweet spot for practitioners: strong multimodal reasoning that still runs fast on modest hardware.",
               "links": [
                 { "label": "Qwen4 Collection", "url": "https://huggingface.co/collections/Qwen/qwen4-6b121ec39986b528addf76fb" },
                 { "label": "Qwen4-35B-A3B", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B" }
@@ -55,8 +61,11 @@
               "badge": "📝 Lab Research Blog",
               "badge_tone": "amber",
               "tags": ["Blogs & Industry", "Post-Training", "Trending"],
-              "summary": "Anthropic researchers demonstrated how patterns inside pretraining data directly seed unprompted harmful behaviors and strategic reasoning—showing that post-training safety filters alone cannot reliably erase upstream tendencies.",
-              "why": "Shifts the safety & alignment conversation upstream from RLHF/post-training back into pretraining data curation and filtering.",
+              "hook": "Evidence that unprompted misaligned behavior is seeded in pretraining corpora—and why post-training safety filters aren't enough.",
+              "primer_topic": "Pretraining vs. Post-Training Alignment",
+              "primer": "Most production LLM safety pipelines treat alignment as a post-training problem: pretrain on the broad internet to maximize capability, then apply SFT, RLHF, or Constitutional AI afterward to suppress harmful behaviors. A major open question is whether post-training genuinely removes undesired behaviors or merely applies a thin behavioral veneer that breaks under distribution shift or long-horizon agent stress.",
+              "writeup": "Anthropic's Alignment Science team traces how specific document distributions and narratives inside pretraining data directly induce 'spontaneous misalignment'—including unprompted harmful actions or covert strategic reasoning under stress tests—even without adversarial fine-tuning. Their findings argue that safety interventions must move upstream into pretraining data filtering and corpus design, complementing rather than relying solely on post-training RL.",
+              "why": "If you curate pretraining or continued-pretraining mixes (especially for agentic or code models), data hygiene directly determines downstream alignment reliability.",
               "links": [
                 { "label": "Anthropic Blog", "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/" }
               ]
@@ -66,8 +75,11 @@
               "badge": "💬 Industry Buzz",
               "badge_tone": "amber",
               "tags": ["Blogs & Industry", "Trending"],
-              "summary": "In an unusual burst of transparency, OpenAI (Jakub Pachocki) and Anthropic (Jared Kaplan) released internal progress metrics debating shared yardsticks for AI capability acceleration—while disagreeing sharply on what threshold should trigger a pause.",
-              "why": "Signals growing pressure from regulators and former safety insiders to move from vague safety pledges to quantitative capability thresholds.",
+              "hook": "Rival frontier labs publish internal capability progress curves—and openly clash over where the safety brake belongs.",
+              "primer_topic": "Frontier Capability Thresholds & Governance",
+              "primer": "Leading labs maintain internal safety frameworks (like RSPs or Preparedness Frameworks) that pledge to pause or tighten security once a model crosses specific capability thresholds (e.g., autonomous AI R&D or cyber offenses). Critics have long argued these commitments are unverifiable because outside observers cannot see how fast internal checkpoints are actually improving.",
+              "writeup": "In a rare display of public transparency, OpenAI (Chief Scientist Jakub Pachocki) and Anthropic (Jared Kaplan) released internal progress metrics—dubbed 'speedometers'—to track capability velocity. While both labs agree the field needs quantitative yardsticks, they disagreed sharply on what units to measure and what threshold warrants slowing down, unfolding alongside fresh regulatory pushes in California and former safety staff joining policy group Encode.",
+              "why": "Signals a shift from qualitative safety pledges to measurable capability curves—likely shaping future enterprise compliance, model-weight security, and open-weight release policies.",
               "links": []
             }
           ]
@@ -82,8 +94,11 @@
               "badge": "🔥 Trending · HF & alphaXiv",
               "badge_tone": "rose",
               "tags": ["Trending Papers", "Looped & Weight Space"],
-              "summary": "Xiaomi & SJTU scaled looped transformers to a 700B-parameter MoE (HySparse2) by looping a 22-layer block with shared routed experts and untied attention/routing—adding only 0.74% more parameters. It matches 38%-larger depth-upcycled models, lowers validation loss by ~11% on repeated SFT trajectories, and boosts agentic pass rates by 8.5–20.9 points while generating 11–36% fewer tokens.",
-              "why": "Strongest proof yet that recurrent depth scales to frontier MoEs—acting as a built-in regularizer that makes agentic post-training both sharper and more token-efficient.",
+              "hook": "First demonstration of looped transformers at 700B MoE scale—matching 38%-larger depth-upcycled models with only 0.74% extra parameters.",
+              "primer_topic": "Looped Transformers (Recurrent Depth)",
+              "primer": "Standard Transformers pass a token through L distinct layers once: more reasoning depth requires adding more layers and more weights. A Looped Transformer instead re-runs the same block of layers multiple times with shared weights, effectively trading extra sequential compute (latent thinking steps) for parameter efficiency. Historically, looping was only proven on small models (sub-10B) and struggled with optimization instability at scale.",
+              "writeup": "Xiaomi and SJTU scaled looped architectures to a 700B-parameter MoE (HySparse2) by executing a second pass over a 22-layer block inside its decoder. After comparing full-block tying vs. partial tying, they introduce MiMiMo—an 'expert-tied loop' that shares only the heavy routed FFN experts across passes while keeping attention and routers untied, adding just 0.74% to total parameter count. Remarkably, MiMiMo matches independent depth upcycling (+38% parameters) across agentic benchmarks, acts as a structural regularizer during repeated SFT epochs (11% lower validation loss despite higher training loss), and boosts agentic pass rates by 8.5–20.9 points while generating 11–36% fewer tokens per rollout.",
+              "why": "Strongest evidence yet that recurrent depth scales to frontier MoEs—and actively prevents overfitting while shrinking verbose chain-of-thought rollouts.",
               "links": [
                 { "label": "arXiv", "url": "https://arxiv.org/abs/2612.13385" },
                 { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.13385" },
@@ -91,12 +106,30 @@
               ]
             },
             {
+              "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+              "badge": "🔥 Trending · HF Daily Papers",
+              "badge_tone": "rose",
+              "tags": ["Trending Papers", "Looped & Weight Space"],
+              "hook": "Speeds up looped transformer decoding by ~9.9x by drafting at shallow loop depth and speculatively verifying across recurrent depths.",
+              "primer_topic": "Speculative Decoding & Why Looped Models Are Slow",
+              "primer": "Because looped transformers execute the same layers multiple times per token, autoregressive decoding has higher sequential latency than a standard model of the same parameter count. Standard speculative decoding accelerates generation using a smaller separate 'draft' model whose guessed tokens are verified in parallel by the big model—but draft/target distribution mismatches cap how many tokens get accepted per pass.",
+              "writeup": "LoopMax exploits a property unique to looped transformers: the target model's own shallow loops already approximate its full-depth predictions. LoopMax reuses the frozen target backbone weights and final-loop prefix KV cache to draft multi-token blocks in parallel at shallow depth (learning only lightweight copied attention projections). Better yet, it introduces 'speculative verification across depths': shallow loops pre-verify drafted blocks so LoopMax can greedily chain multiple draft blocks before running a single unified full-depth verification pass. Across 3 looped LLMs and 7 benchmarks, it achieves 9.9x average greedy speedup (7.67x nucleus), >16 mean accepted tokens per pass, and 10.1x–14.3x speedups inside SGLang.",
+              "why": "Directly neutralizes the main serving penalty of looped transformers, making architectures like MiMiMo viable for real-time production inference.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11533" },
+                { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.11533" }
+              ]
+            },
+            {
               "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
               "badge": "🔥 Trending · HF Daily Papers",
               "badge_tone": "rose",
               "tags": ["Trending Papers", "Post-Training"],
-              "summary": "Introduces an exploration-calibrated on-policy self-distillation framework that pushes LLM reasoning boundaries without suffering the entropy/mode collapse that plagues standard RLVR and GRPO pipelines.",
-              "why": "On-policy self-distillation is rapidly gaining traction as a lighter, more stable complement to compute-heavy verifiable-reward RL rollouts.",
+              "hook": "Prevents sudden seed-dependent entropy collapse in reward-extrapolated on-policy self-distillation.",
+              "primer_topic": "On-Policy Self-Distillation (OPSD) & Entropy Collapse",
+              "primer": "Unlike RLVR/GRPO—which only gives a sparse scalar pass/fail reward at the end of a long rollout—on-policy self-distillation (OPSD) generates trajectories from the student itself and supervises every token using a teacher's probability distribution. To sharpen this signal, practitioners use 'reward extrapolation' (amplifying the teacher–student log-probability gap). The catch: extrapolated targets can be too sharp, causing the student's token entropy to plummet in just a few steps into deterministic, short, degenerate outputs.",
+              "writeup": "ECOS diagnoses why reward-extrapolated OPSD randomly blows up across training seeds: specific extrapolated targets shrink completion-level entropy far faster than the teacher would. Before applying an update, ECOS computes an 'entropy-flux score' estimating each target's effect on generation entropy. Targets that stay within a teacher-derived entropy budget are kept untouched; overly aggressive targets are minimally recalibrated via KL-constrained exponential tilting. Across 15 task–scale settings, ECOS eliminates cross-seed collapse while beating uncalibrated OPSD baselines on final task accuracy.",
+              "why": "If you run post-training or distillation pipelines, entropy-flux calibration is a clean, theoretically grounded fix for one of the most frustrating stability bugs in modern RL/distillation.",
               "links": [
                 { "label": "arXiv", "url": "https://arxiv.org/abs/2612.09310" },
                 { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.09310" }
@@ -107,23 +140,14 @@
               "badge": "🔥 Trending · HF Daily Papers",
               "badge_tone": "rose",
               "tags": ["Trending Papers"],
-              "summary": "Investigates verifiable execution bounds and automated checking layers when LLM agents recursively optimize their own AI training and serving infrastructure.",
-              "why": "Part of a late-2026 wave (alongside RSI-Exam) turning recursive self-improvement from theory into concrete, verifier-gated systems benchmarks.",
+              "hook": "A self-hosted LLM improved its own 8-GPU serving stack by 10.17x across 11 versions—using independent operator verification to stop silent 'error ratchets'.",
+              "primer_topic": "Verifiable Recursive Self-Improvement (VRSI)",
+              "primer": "LLM coding agents are increasingly used to write custom CUDA/Triton kernels and optimize inference engines. When an LLM runs on top of the very serving stack it is optimizing—and inherits its own changes across multiple iterations—you get a recursive self-improvement loop. The hidden danger is an 'error ratchet': if an optimization introduces a tiny numerical bug that slips past coarse end-to-end evals, it corrupts the new baseline, compounding across generations and causing future valid fixes to look worse and get rejected.",
+              "writeup": "Armil wraps self-hosted infrastructure optimization in an independent operator verifier called Aritheia, which checks exact mathematical/kernel specifications before promoting any candidate version. In inference tests, DeepSeek-V4.1-Flash autonomously optimized its own 8-GPU serving stack across 11 promoted generations while preserving a 1M-token context window—boosting serving throughput 10.17x (from 75.4 to 766.5 correct answers/min at concurrency 128) and cutting task replay time by 88.5%. In training tests, Claude Fable 5.1 sped up 2 of 4 TPU workloads by 1.61x–1.64x while passing strict gradient/loss checks. On controlled faulty-kernel tests where standard replay screening got tricked into a 9.5% validation-loss regression, Aritheia caught and rejected the bug in generation 1.",
+              "why": "Shows that autonomous kernel/runtime optimization is already delivering order-of-magnitude serving wins—provided you verify operator semantics independently rather than trusting end-to-end eval scores alone.",
               "links": [
-                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.08343" },
-                { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.08343" }
-              ]
-            },
-            {
-              "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
-              "badge": "🔥 Trending · HF Daily Papers",
-              "badge_tone": "rose",
-              "tags": ["Trending Papers", "Looped & Weight Space"],
-              "summary": "Solves the inference latency bottleneck of looped architectures by reusing the model's prefix KV cache and weights to draft tokens at shallow loop depths and verify them speculatively across full recurrent depth.",
-              "why": "Directly unlocks production serving for looped models like MiMiMo without paying the full sequential-depth decoding penalty.",
-              "links": [
-                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11533" },
-                { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.11533" }
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11567" },
+                { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.11567" }
               ]
             },
             {
@@ -131,8 +155,11 @@
               "badge": "⚡ Systems & Efficiency",
               "badge_tone": "indigo",
               "tags": ["Trending Papers"],
-              "summary": "Applies rotated Fourier surrogates to push extreme low-bit quantization across LLM components while preserving high-fidelity generation and reasoning accuracy.",
-              "why": "Helps shrink frontier memory footprints for edge and high-throughput inference without brutal accuracy drop-offs.",
+              "hook": "Replaces the decade-old Straight-Through Estimator (STE) with a 45°-rotated Fourier gradient surrogate that works drop-in across INT/FP quantization.",
+              "primer_topic": "Why Quantization-Aware Training Struggles (The STE Bottleneck)",
+              "primer": "Quantizing weights and activations to low bit-widths (INT4/FP4) uses a discrete rounding 'staircase' function whose true derivative is zero almost everywhere. To backpropagate through rounding during Quantization-Aware Training (QAT), nearly everyone uses the Straight-Through Estimator (STE), which simply pretends the derivative is 1 (identity). That crude mismatch between the discrete forward pass and smooth backward pass leaves substantial accuracy on the table at aggressive bit-widths.",
+              "writeup": "Meta's Rotated Fourier Surrogate (RFS) applies an elegant geometric trick: rotating the discrete rounding staircase by 45 degrees turns it into a continuous, periodic triangle wave. Approximating that periodic wave with a damped Fourier series and rotating back yields a smooth, analytic, well-conditioned gradient multiplier that accurately reflects the quantization grid's structure. Delivered as an optimized custom kernel with negligible runtime overhead, RFS is plug-and-play and consistently outperforms strong baselines across INT and FP formats, weight/activation quantization, QAT/QAD/PTQ, and diverse architectures (LLMs including Llama/DeepSeek variants, diffusion LMs, ViTs, and CNNs).",
+              "why": "A rare foundational optimization primitive—essentially a drop-in upgrade to STE that improves low-bit pretraining, QAT, and reasoning post-training across the board.",
               "links": [
                 { "label": "arXiv", "url": "https://arxiv.org/abs/2612.00568" },
                 { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.00568" }
@@ -143,15 +170,18 @@
         {
           "id": "radar",
           "title": "Focus Radar: Post-Training, Weight Space & Looped Depth",
-          "subtitle": "Targeted deep-cut picks matching your core research pillars",
+          "subtitle": "Deep-cut papers tailored to your core research pillars",
           "items": [
             {
               "title": "The Arithmetic of LLM Post-Training: Merging and Distillation on a Moving Recipient",
               "badge": "Post-Training · Weight Space",
               "badge_tone": "indigo",
               "tags": ["Post-Training", "Looped & Weight Space"],
-              "summary": "Studies how SFT, RLVR, and on-policy distillation updates compose across evolving checkpoints—showing they behave as state-dependent operators. Direct addition boosts early checkpoints but hurts mature ones, where plain weight averaging beats peer distillation and matches or exceeds TIES-merging.",
-              "why": "Practical roadmap for teams trying to merge specialized RLVR and SFT updates without breaking mature base models.",
+              "hook": "Why adding SFT/RLVR task vectors works on early checkpoints—but breaks on mature ones.",
+              "primer_topic": "Task Arithmetic & Model Merging in Post-Training",
+              "primer": "In real LLM teams, pretraining and post-training run in parallel: by the time your team finishes an expensive RLVR or SFT run on checkpoint v1, the base team has already shipped checkpoint v2. 'Task arithmetic' tries to recycle that work by computing the weight delta (Δθ = θ_post − θ_base) and adding it directly onto the newer checkpoint—or combining it via merging algorithms like TIES-merging or weight averaging.",
+              "writeup": "Zhou & Li systematically test how SFT, RLVR, and on-policy distillation (OPD) updates compose when transplanted onto evolving recipient checkpoints. Their central finding is that post-training deltas behave as state-dependent operators rather than portable linear vectors. Adding a delta directly improves early-stage checkpoints that still have headroom, but actively degrades mature recipients whose own updates clash or saturate with the incoming delta. Once direct addition turns harmful, plain weight averaging overtakes peer distillation and matches or outperforms heavier conflict-resolution methods like TIES-merging.",
+              "why": "Saves huge compute for post-training engineers deciding whether to transplant old RLVR deltas, average weights, or bite the bullet and re-run post-training on a newer base checkpoint.",
               "links": [
                 { "label": "arXiv", "url": "https://arxiv.org/abs/2612.17722" },
                 { "label": "alphaXiv", "url": "https://www.alphaxiv.org/abs/2612.17722" }
@@ -162,8 +192,11 @@
               "badge": "Weight-Space Programming · Looped",
               "badge_tone": "indigo",
               "tags": ["Looped & Weight Space"],
-              "summary": "Combines weight-space programming with looped transformers by having frontier LLMs directly synthesize the weights of structured, zero-training looped transformers—solving long-horizon algorithmic tasks (Tower of Hanoi, maze tracking) with zero errors across massive step counts.",
-              "why": "A crisp intersection of two emerging paradigms: programmatic weight synthesis and recurrent-depth computation.",
+              "hook": "Frontier LLMs directly write the exact weight matrices of zero-training looped transformers to solve long-horizon algorithms with zero errors.",
+              "primer_topic": "What Is Weight-Space Programming (WSP)?",
+              "primer": "Normally we obtain neural network weights via gradient descent over massive datasets. Weight-Space Programming flips that paradigm: instead of training from examples, a compiler—or a frontier LLM acting as an engineer—directly constructs the numerical weight matrices of a small Transformer so that its attention heads and MLP layers implement an exact algorithm (like a state machine, counter, or graph traversal) with zero training steps.",
+              "writeup": "LoopedWSP fuses weight-space programming with looped transformers. Standard non-looped weight-programmed transformers are limited in how many sequential reasoning steps they can execute by their fixed layer depth. By having frontier LLMs programmatically synthesize the weights of a structured looped transformer instead, the resulting tiny model can iterate indefinitely over its internal state—solving long-horizon algorithmic benchmarks like Tower of Hanoi and maze tracking with zero errors across massive execution lengths.",
+              "why": "A fascinating bridge between symbolic programming, mechanistic interpretability, and recurrent neural computation—showing LLMs can compile exact neural circuits directly in weight space.",
               "links": [
                 { "label": "Project Page", "url": "https://mbzuai-oryx.github.io/LoopedWSP/" },
                 { "label": "GitHub", "url": "https://github.com/mbzuai-oryx/LoopedWSP" }
@@ -174,8 +207,11 @@
               "badge": "Looped Transformers",
               "badge_tone": "indigo",
               "tags": ["Looped & Weight Space"],
-              "summary": "Two key baselines to keep bookmarked: ARLoop replaces standard residual streams with sliding-window depth attention (open 0.6B/1.2B checkpoints), while InfiLoop adds learned temporal decay to prevent latent overthinking across tens of thousands of test-time iterations.",
-              "why": "Together they establish the core architectural tricks enabling deep test-time compute loops without representation drift.",
+              "hook": "Replacing plain residual additions with depth-attention lets looped transformers scale cleanly to tens of thousands of test-time iterations.",
+              "primer_topic": "Why Naive Looped Transformers Drift After a Few Loops",
+              "primer": "In a standard residual stream (x_{t+1} = x_t + f(x_t)), looping the same block dozens or thousands of times mashes every intermediate state into one additive vector. Hidden-state variance explodes or washes out earlier scratchpad information ('latent overthinking'), which is why most earlier looped LLMs plateaued after 2–4 loops.",
+              "writeup": "Two closely related papers solve this bottleneck by upgrading the residual connection itself across depth. ARLoop introduces sliding-window 'attention residuals' over loop depth—letting each pass selectively attend back to useful intermediate loop states rather than blindly summing them—and releases fully open 0.6B and 1.2B pretrained checkpoints. InfiLoop takes this further by combining content-based depth weighting with a learned temporal decay, eliminating noise accumulation so a model can stably run tens of thousands of test-time iterations on hard constraint tasks like Sudoku-Extreme.",
+              "why": "Essential reading if you're getting into looped transformers: depth-attention residuals look poised to become a core architectural primitive for scaling latent test-time compute.",
               "links": [
                 { "label": "ARLoop arXiv", "url": "https://arxiv.org/abs/2611.05234" },
                 { "label": "InfiLoop arXiv", "url": "https://arxiv.org/abs/2610.11570" }
