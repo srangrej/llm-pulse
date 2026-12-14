@@ -1,0 +1,50 @@
+{
+  "last_updated": "2026-12-14",
+  "papers": [
+    {
+      "id": "2612.13385",
+      "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "2612.11533",
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "2612.09310",
+      "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "2612.08343",
+      "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "2612.17722",
+      "title": "The Arithmetic of LLM Post-Training: Merging and Distillation on a Moving Recipient",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "https://github.com/mbzuai-oryx/LoopedWSP",
+      "title": "LoopedWSP: Looped Weight-Space Programming",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "2611.05234",
+      "title": "ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "2610.11570",
+      "title": "InfiLoop: Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals",
+      "date_covered": "2026-12-14"
+    },
+    {
+      "id": "2612.00568",
+      "title": "Quantization Everywhere with Rotated Fourier Surrogate",
+      "date_covered": "2026-12-14"
+    }
+  ]
+}
