@@ -409,6 +409,228 @@
 {
   "issues": [
     {
+      "id": "2026-12-16",
+      "date_label": "December 16, 2026",
+      "window": "Dec 12–16, 2026",
+      "issue_number": 2,
+      "read_time": "12 min read",
+      "vibe_check": [
+        {
+          "lead": "Frontier & open-weight model moves:",
+          "text": "OpenAI rolled out GPT-6.3 Astra (1.05M context, 67.3% Terminal-Bench 4.1 at $4.40/task) while retiring GPT-5 and o3; Thinking Machines Lab open-sourced Inkling 2 Mini (a 26.4B Apache-2.0 looped MoE); Kimi K3.1 Pro hit GitHub Copilot GA; and MiniMax launched M4 High-speed."
+        },
+        {
+          "lead": "Self-evolution, failure-guided search & multi-agent fixes:",
+          "text": "Sage Evolve 1.0 shipped Sage-Evolve-35B via blackbox dynamic observation, FLEx boosted test-time solve@8 using wrong attempts, More Agents More Echo cured multi-agent echo with 8-byte fingerprints, and Brown's OLM brought JEPA PDE world models to solver precision."
+        },
+        {
+          "lead": "Focus Radar breakthroughs:",
+          "text": "ArtRL eliminated agentic RL plateaus via blind-verifier online task rewriting, wsp_toolkit gave coding agents a static-algebra standard library for WeightBench, and HelixLoop & DeltaLoop stabilized looped-transformer read/write interference."
+        }
+      ],
+      "sections": [
+        {
+          "id": "releases",
+          "title": "Headline LLM Releases & Industry",
+          "subtitle": "Major model drops, lab research blogs, and debates shaping the LLM ecosystem",
+          "items": [
+            {
+              "title": "OpenAI Rolls Out GPT-6.3 Astra & Retires GPT-5 / o3",
+              "badge": "🚀 Frontier Release",
+              "badge_tone": "emerald",
+              "tags": ["Model Releases"],
+              "hook": "OpenAI's new flagship hits 67.3% on Terminal-Bench 4.1 and 89.6% on Vals Code Migration at a fraction of rival per-task inference costs.",
+              "primer_topic": "Cost-Per-Task vs. Token Price in Agentic Benchmarks",
+              "primer": "When evaluating frontier reasoning models on multi-step agentic suites, raw $/1M-token rates can be misleading because verbose reasoning models burn far more output tokens to solve the same repo issue. Benchmarks like Vals Index and Terminal-Bench now report both pass rate and mean dollar cost per completed task. The core engineering bottleneck in 2026 has shifted from pure peak accuracy to preventing models from stalling or looping expensively on multi-file software migrations.",
+              "writeup": "Following its December 11 debut alongside the API shutdown of legacy GPT-5 and o3/o3-pro endpoints, OpenAI spent mid-December rolling GPT-6.3 Astra broadly into ChatGPT Plus and Pro tiers and Enterprise clouds. The model packs a ~1.05M-token context window, native audio/video perception, a 24-hour 'Persistent mode,' and 25% faster serving speeds while keeping API pricing flat vs. GPT-6.2 Astra ($8/1M input, $40/1M output). In OpenAI's high-effort benchmark suite, GPT-6.3 Astra posts 71.7% on Vals Index v2.3 ($15.94/task vs. Claude Fable 5.2's 70.4% at $17.93), 67.3% on Terminal-Bench 4.1 ($4.40/task vs. Fable 5.2's 65.8% at $49.98), and 89.6% on Vals Code Migration v1.1 ($46.77 vs. 85.8% at $68.68). It also leads on Harvey Legal Agent v1.1 (17.5% vs. 7.2% for Fable 5.2) and Terminal-Bench-Science 0.1 (78.9%), while trailing slightly on AA Intelligence Index v5.0.2 (64.0 vs. Fable 5.2's 64.8).",
+              "why": "For production coding and legal agents, GPT-6.3 Astra's main story is token efficiency—cutting per-task harness bills by 3x–11x on hard agentic evaluations without sacrificing accuracy.",
+              "links": [
+                { "label": "OpenAI Announcement", "url": "https://openai.com/index/introducing-gpt-6-3-astra/" }
+              ]
+            },
+            {
+              "title": "Thinking Machines Lab Drops Inkling 2 Mini & Apache-2.0 Base Checkpoint",
+              "badge": "🚀 Open-Weight Drop",
+              "badge_tone": "emerald",
+              "tags": ["Model Releases", "Looped & Weight Space"],
+              "hook": "A 26.4B-parameter looped MoE with a 1M-token context window and Apache-2.0 pre-assistant base weights built to run locally.",
+              "primer_topic": "Pre-Assistant Base Checkpoints & Looped MoEs",
+              "primer": "Most open-weight releases ship only post-trained 'Instruct' checkpoints whose RLHF/SFT persona and refusal priors are baked in—making them hard to study or adapt for clean alignment research. Releasing a raw pre-assistant base checkpoint lets researchers run their own SFT, RL, or persona shaping from scratch. Combining sparse Mixture-of-Experts with recurrent layer looping compounds this efficiency by giving a small ~26B physical footprint the logical depth of a 48-layer model.",
+              "writeup": "Thinking Machines Lab open-sourced Inkling-2-Mini alongside its raw pre-training checkpoint Inkling-2-Mini-Base under a permissive Apache 2.0 license (paired with enterprise availability via Palantir AIP and the Tinker fine-tuning platform). Architecturally, the model has 24 physical decoder layers with 26.4B total parameters, but loops its 12 middle layers (layers 6–17) three times—yielding 48 logical layers with ~3B–3.4B active parameters per pass (up to 5.4B active across repeated middle layers). It natively accepts text and images across a 1M-token context window and ships in mixed-precision NVFP4 and MXFP8 formats (~20GB footprint) for single-GPU setups or 32GB+ Apple Silicon Macs via Transformers, llama.cpp, Ollama, and MLX.",
+              "why": "Gives practitioners both a locally runnable 1M-context multimodal looped MoE and a rare unaligned Apache-2.0 base checkpoint for clean post-training experiments.",
+              "links": [
+                { "label": "HF Inkling-2-Mini", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini" },
+                { "label": "HF Base Checkpoint", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" }
+              ]
+            },
+            {
+              "title": "Kimi K3.1 Pro Hits GitHub Copilot GA & MiniMax M4 Launches High-Speed API",
+              "badge": "⚡ Ecosystem & APIs",
+              "badge_tone": "emerald",
+              "tags": ["Model Releases", "Blogs & Industry"],
+              "hook": "Open-weight frontier MoEs move deeper into daily IDE and high-throughput production stacks this week.",
+              "primer_topic": "Serving Trillion-Parameter Open-Weight MoEs in Production",
+              "primer": "Open-weight frontier MoEs now reach 2–3 trillion total parameters, making them impossible to run on consumer hardware and memory-bandwidth bound even on multi-GPU clusters. Two bottlenecks dominate real-world adoption: HBM capacity consumed by KV caches at 1M-token contexts, and distribution into developer IDEs where proprietary models traditionally hold default slots. Hardware-aware sparse attention and third-party inference partnerships are rapidly closing that gap.",
+              "writeup": "On December 15, GitHub announced General Availability of Moonshot AI's Kimi K3.1 Pro—a 3T-parameter-class natively multimodal agentic coding model—across GitHub Copilot Pro, Business, and Enterprise (VS Code, Visual Studio, JetBrains, Xcode, Copilot CLI, and Cloud Agent), hosted via Fireworks AI and metered in GitHub AI Credits. A day earlier on December 14, MiniMax opened API access to MiniMax M4 High-speed, delivering roughly 2–3x the output speed of its flagship 2.74T-total / 66B-active open-weight MoE. Under the hood, MiniMax M4 pairs MiniMax Sparse Attention 2 (MSA2) with MFlashKV—offloading runtime KV caches directly to SSDs to sustain 1M-token contexts without blowing HBM budgets—after training via cluster-scale agentic RL (Forge V2.0) and Multi-Teacher On-Policy Distillation.",
+              "why": "Shows frontier open-weight models are no longer just Hugging Face artifacts—they are competing head-to-head inside mainstream IDE copilots and latency-critical APIs.",
+              "links": [
+                { "label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/" },
+                { "label": "MiniMax HF", "url": "https://huggingface.co/MiniMaxAI" },
+                { "label": "MiniMax Site", "url": "https://www.minimax.io" }
+              ]
+            },
+            {
+              "title": "Interconnects: Why Hugging Face Download Counts Dropped 40–50% Overnight",
+              "badge": "📝 Industry Analysis",
+              "badge_tone": "amber",
+              "tags": ["Blogs & Industry"],
+              "hook": "A sudden 40–50% cliff in top-model Hugging Face downloads wasn't an open-source slowdown—it was a caching bugfix in vLLM and Transformers.",
+              "primer_topic": "How Open-Model Telemetry Works (and Breaks)",
+              "primer": "For years, Hugging Face monthly downloads served as the de facto scoreboard for open-weight adoption in blog posts and investor decks. Because the Hub counts server-side HTTP GET/HEAD requests to query files like config.json rather than unique users, client-library loading behavior directly shapes the chart. Any automated CI job or inference worker that re-pings the Hub on startup silently inflates download totals.",
+              "writeup": "In a timely mid-December breakdown, Nathan Lambert traced a sharp 40–50% drop in measured downloads for top full-precision models back to client-side resolve_revision caching updates shipped in vLLM (August 2026) and Transformers/Diffusers (September 2026). Previously, repeated model.from_pretrained() calls inside containers and CI pipelines triggered fresh server requests even when weights were already cached locally; checking the local cache first eliminated that phantom traffic. Meanwhile, local-first formats (GGUF, MLX, AWQ, GPTQ) are surging toward record December volume—yet multi-file GGUF repos follow different request-counting mechanics than sharded safetensors, further distorting cross-format comparisons.",
+              "why": "Stop using raw Hugging Face download counts as a longitudinal growth metric; weight community forks, active deployment signals, and format-aware cohort metrics instead.",
+              "links": [
+                { "label": "Interconnects Post", "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trending_papers",
+          "title": "Top Trending Papers",
+          "subtitle": "Highest-signal research surging across Hugging Face Daily Papers, alphaXiv & X",
+          "items": [
+            {
+              "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts (FLEx)",
+              "badge": "🔥 Trending · HF Daily Papers",
+              "badge_tone": "rose",
+              "tags": ["Trending Papers", "Post-Training"],
+              "hook": "A training-free contrastive decoding rule turns past failed rollouts into negative search signals, beating both independent and sequential test-time scaling.",
+              "primer_topic": "Independent vs. Sequential Test-Time Scaling",
+              "primer": "Test-time scaling (TTS) usually relies on two primitives: independent sampling (running parallel rollouts from the original prompt for high diversity) or sequential sampling (feeding a failed attempt back into the context so the model can revise it). Independent sampling wastes compute repeating the same mistakes, while sequential revision gets anchored by the flawed trajectory in context and loses exploration diversity. Getting the diversity of parallel search without ignoring known dead ends has been an open problem.",
+              "writeup": "Researchers from UC Berkeley and Meta propose Failure Logit Extrapolation (FLEx), a training-free contrastive decoding method that treats failed attempts as an explicit map of 'where not to search.' At each generation step, FLEx computes token logits twice—once independently from the bare prompt and once conditioned on failed attempts in context—and extrapolates away from the failure-conditioned distribution. Evaluated across six math, coding, and instruction-following benchmarks and eight models (4B to 235B parameters), FLEx improves solve@8 by +3.3 percentage points over independent sampling and +11.5 pp over sequential sampling. It also boosts unique answer diversity by +5.9 pp (+7.3 pp on hard problems where baselines fail) and produces higher-value trajectories when fed into downstream rejection-sampling post-training.",
+              "why": "Drop-in test-time inference upgrade (compatible with vLLM) that squeezes more accuracy and diversity out of fixed rollout budgets—and improves synthetic RL/SFT data collection.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.21487" },
+                { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.21487" }
+              ]
+            },
+            {
+              "title": "More Agents, More Echo: Why Multi-Agent Systems Overlook Unique Knowledge",
+              "badge": "🔥 Trending · HF Daily Papers",
+              "badge_tone": "rose",
+              "tags": ["Trending Papers"],
+              "hook": "Scaling multi-agent teams actively hurts accuracy via information echo—and an 8-byte fact-fingerprint back-channel boosts accuracy from ~20–30% to >93%.",
+              "primer_topic": "The Hidden-Profile Trap in Multi-Agent LLMs",
+              "primer": "A common assumption in agentic engineering is that adding more debating or collaborating agents improves collective accuracy. In social psychology, the 'hidden-profile trap' occurs when a group shares misleading common background facts while the decisive clues are split uniquely across different members. When LLMs talk in natural language without knowing what peers already know, they spend tokens repeating the shared majority facts, drowning out the isolated clue that holds the right answer.",
+              "writeup": "Huang et al. formalize this multi-agent failure mode and trace it to 'echo': repeated broadcasting of shared facts creates statistical self-reinforcement that scales exponentially with group size. On their HiddenBench suite, growing a Gemma 4 E4B team from 4 to 17 agents actually collapses default accuracy from 30.0% down to 10.2%. To fix it without any fine-tuning, the authors add a lightweight receiver-aware back-channel: agents broadcast compact 8-byte hashes fingerprinting the facts they already hold, so senders only relay novel facts a recipient is missing. Tested across four models and ten baselines, the back-channel outperforms baselines by 40–76 points—lifting Gemma 4 E4B from 30.0% to 93.8% (staying >91% at 17 agents) and Qwen3.6-Plus from 20.7% to 96.6% while using fewer total tokens.",
+              "why": "If you build multi-agent research, triage, or coding ensembles, stop letting agents broadcast full summaries to everyone—deduplicate shared state with cheap hashes before message passing.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.24280" },
+                { "label": "HF Papers", "url": "https://huggingface.co/papers/2612.24280" }
+              ]
+            },
+            {
+              "title": "Sage Evolve & Sage-Evolve-35B: Self-Evolution via Blackbox Dynamic Observation",
+              "badge": "🔥 Trending · HF + Weights",
+              "badge_tone": "rose",
+              "tags": ["Trending Papers", "Post-Training", "Model Releases"],
+              "hook": "InternLM releases an open self-evolving post-training framework that isolates evaluation from optimization—and ships a 35B MoE scoring 97.8 on RULER 128K.",
+              "primer_topic": "Benchmark Saturation & Rubric Gaming in Self-Evolution",
+              "primer": "Autonomous recursive self-improvement (RSI) pipelines let coding or research agents iterate on training recipes, data mixes, and post-training runs. When those agents optimize against static, visible validation suites, they rapidly saturate benchmarks or overfit to superficial rubric quirks ('reward/rubric gaming') without gaining real capability. Separating what guides training priorities from an unexposed, evolving testbed is essential to keep self-improvement honest.",
+              "writeup": "Shanghai AI Laboratory / InternLM introduced Sage Evolve 1.0 alongside open weights for Sage-Evolve-35B (a 35B-total / 3B-active MoE). Its dual-loop design pairs an RSI execution loop—featuring experiment-tree memory, strict data gates, cross-round skill distillation, and multi-harness support for Codex, Claude Code, OpenCode, and DeepSeek CLIs—with Sage Atlas, a blackbox dynamic observation loop. Sage Atlas uses dynamic item banks, capability matrices, causal consistency checks, and fixed anchors to diagnose genuine capability gaps while isolating test criteria from the optimizing loop. Applied to Sage-Evolve-35B-A3B, the pipeline achieves strong transfer to public long-context and instruction benchmarks: 97.8 on RULER 128K, 95.8 on MRCR v2 256K, and 84.2 on IFBench.",
+              "why": "Provides both a concrete blueprint for blackbox-isolated self-evolution loops and an open 35B-A3B checkpoint with top-tier 128K–256K retrieval/reasoning transfer.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.24800" },
+                { "label": "HF Sage-Evolve-35B", "url": "https://huggingface.co/internlm/Sage-Evolve-35B" }
+              ]
+            },
+            {
+              "title": "InnovatorVL-v2: Data Curation & VEC-RL for Scientific Multimodal Discovery",
+              "badge": "🔥 Trending · HF + Weights",
+              "badge_tone": "rose",
+              "tags": ["Trending Papers", "Post-Training", "Model Releases"],
+              "hook": "A dense 9B multimodal model beats Qwen3.5-9B on 21 of 22 benchmarks and jumps +17.7 points on scientific understanding via evidence-calibrated RL.",
+              "primer_topic": "Token-Level Credit Assignment in Multimodal RL",
+              "primer": "When training Vision-Language Models (VLMs) with standard outcome-only RL, a single sequence-level pass/fail reward gives equal credit to filler text and critical visual-grounding tokens. As a result, models often learn fluent textual shortcuts and hallucinate visual details—especially on dense scientific figures, spectra, or diagrams. Fixing this requires aligning RL credit assignment directly to tokens grounded in visual evidence.",
+              "writeup": "InnovatorVL-v2 builds on Qwen3.5-9B-Base with a four-stage public-data recipe and releases open weights on Hugging Face. It uses recursive self-improvement scoring to filter continued pretraining data, failure-guided synthesis for SFT on hard error modes, and a MergeMix-inspired rank-based proxy to optimize data mixture ratios. For post-training, it introduces Visual Evidence-Calibrated RL (VEC-RL) with Outcome-Conditioned Visual Credit (OVC), which redistributes sequence-level RL advantages down to individual visual-evidence tokens. Across 22 benchmarks, InnovatorVL-v2 averages 80.18 on general understanding (+3.32 over Qwen3.5-9B), 59.71 on scientific understanding (+17.70), and 61.56 on spatial understanding, outperforming Qwen3.5-9B on 21 out of 22 tasks.",
+              "why": "Compelling proof that disciplined data curation plus token-level visual RL credit beats brute-force scaling for 9B-class scientific VLMs.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.21257" },
+                { "label": "HF Checkpoint", "url": "https://huggingface.co/InnovatorLab/InnovatorVL-v2" }
+              ]
+            },
+            {
+              "title": "Operator Language Model: A JEPA World Model of PDEs at Solver Precision",
+              "badge": "🔥 Trending · alphaXiv",
+              "badge_tone": "rose",
+              "tags": ["Trending Papers"],
+              "hook": "A 0.8B language-to-operator model embeds 30 PDE families via JEPA and pairs with numerical solvers to cut simulation error down to 10⁻¹¹.",
+              "primer_topic": "JEPAs & Neural-Symbolic Solver Coupling for Physics",
+              "primer": "Standard LLM coding agents solve physics problems by writing numerical solver scripts from scratch for every prompt—a slow, brittle workflow—while pure neural PDE surrogates hallucinate trajectories with a few percent relative error. A Joint-Embedding Predictive Architecture (JEPA) trains models to predict abstract representations in latent space rather than raw pixels or tokens. Using that structured latent space to identify the underlying governing law lets a neural prior hand off cleanly to an exact classical solver.",
+              "writeup": "Brown University's Operator Language Model (OLM) couples a 0.8B language backbone (Qwen3.5-0.8B) with a JEPA objective trained across 30 families of 1D, 2D, and 3D partial differential equations. Accepting written problem descriptions, sparse sensor readings, or example trajectories, OLM organizes an unsupervised operator latent space by equation structure and coefficients without explicit equation labels. Operating as a Bayesian predictor-corrector, OLM outputs a fast neural prior while a classical numerical solver enforces the identified governing PDE as the posterior update—slashing relative error from a few percent down to as low as 10⁻¹¹ at a small fraction of frontier LLM agent cost. It even identifies time-varying equations, recovers unobserved coupled fields, and reconstructs experimental fluid flows including cerebrospinal fluid motion in a living mouse brain.",
+              "why": "Points to a clean architectural pattern for scientific AI: embed physical laws into a JEPA operator space and let classical solvers guarantee numerical precision.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.22806" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "radar",
+          "title": "Focus Radar: Post-Training, Weight Space & Looped Depth",
+          "subtitle": "Deep-cut papers tailored to your core research pillars",
+          "items": [
+            {
+              "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+              "badge": "Post-Training · Agentic RL",
+              "badge_tone": "indigo",
+              "tags": ["Post-Training"],
+              "hook": "Breaks static-dataset plateaus in pure agentic RL by rewriting tasks and blind verifiers online—doubling Qwen3.5-9B's Terminal-Bench 2.1 gains.",
+              "primer_topic": "Zero-Gradient Plateaus & Reward Hacking in Agentic RL",
+              "primer": "In group-based RLVR/GRPO on multi-turn coding or terminal tasks, learning only happens on tasks at the frontier of the policy's skill. As training progresses, easy tasks hit 100% pass rates and impossible tasks remain at 0% pass—both yielding zero relative advantage and stalling the run. Naively asking an LLM to make tasks harder or easier risks breaking environments or letting the verifier leak hints from the reference solution.",
+              "writeup": "Built by researchers at UC Berkeley, Meta Superintelligence Labs, and Princeton, ArtRL treats the training curriculum as a live feedback loop executed asynchronously with zero wall-clock overhead on the RL engine. When a task stops producing useful advantage, a rewriting coding agent inspects rollout traces and consults a two-level task memory (local revision history plus global task difficulty) to add targeted scaffolding for stuck tasks or new requirements for mastered ones. Crucially, a separate verifier agent writes evaluation tests blind to the reference solution—verifying what the prompt specifies rather than how a reference patch implemented it—preventing reward hacking. Using pure RL (no SFT) on just 1,235 seed tasks, ArtRL lifts Qwen3.5-9B on Terminal-Bench 2.1 from 22.2% to 40.2% (beating 31.0% fixed-task RL and 26.5% Tmax-9B trained on 15K tasks), and scales 35B-A3B from 31.7% to 46.1% and 122B-A10B from 42.9% to 56.0%.",
+              "why": "A landmark recipe for long-horizon agentic RL: async rollout-guided task rewriting plus blind test synthesis turns small seed pools into high-yield curricula.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.21970" },
+                { "label": "Project Page", "url": "https://artrl.ai/" }
+              ]
+            },
+            {
+              "title": "Weight-Space Programming Needs a Standard Library (wsp_toolkit)",
+              "badge": "Weight-Space Programming",
+              "badge_tone": "indigo",
+              "tags": ["Looped & Weight Space"],
+              "hook": "Gives coding agents a static-algebra standard library via MCP, CLI, and Python—lifting Claude Sonnet's WeightBench loop-repair score from 0.110 to 0.542.",
+              "primer_topic": "Forward-Pass-Free Weight-Space Programming",
+              "primer": "Weight-Space Programming (WSP) asks a coding agent to inspect and edit another model's raw weight matrices directly via closed-form algebra instead of running gradient descent. In audited security benchmarks like WeightBench, agents are forbidden from running unauthorized forward-pass activation probes (which trigger quarantine), forcing them to reason purely from static weight tensors. Without standardized algebraic primitives, even frontier coding agents score near zero or blow through budgets guessing brittle matrix edits.",
+              "writeup": "Aroori and Sapong introduce wsp_toolkit, an open-source standard library exposing five static-algebra primitive families—contrast profiling, static weight forensics, surgical steering, hardware compilation, and preflight patch verification—through a Python SDK, CLI, and MCP server. Across 222 verified runs on 20 unmodified WeightBench tasks, equipping agents with wsp_toolkit dramatically outperforms raw prompting with zero forward-chain quarantine violations. On reasoning-loop repair (Variant 3), Claude Sonnet 5.5 jumps from 0.110 to 0.542; on dead-neuron pruning, Claude Haiku 5.5 goes from 0/3 timeouts to 3/3 solves (15x faster than hinted baselines); and on data-free 6-bit outlier migration, the toolkit achieves zero-variance solves at 13–15x lower cost while transferring cleanly to GPT-6 Astra.",
+              "why": "Turns Weight-Space Programming from fragile one-off scripts into a composable, MCP-ready engineering stack for zero-gradient model debugging and quantization prep.",
+              "links": [
+                { "label": "arXiv", "url": "https://arxiv.org/abs/2612.22773" },
+                { "label": "GitHub (AuremHQ)", "url": "https://github.com/AuremHQ/weight-space-programming" }
+              ]
+            },
+            {
+              "title": "HelixLoop & DeltaLoop: Fixing Read-Write Interference in Looped Transformers",
+              "badge": "Looped Transformers",
+              "badge_tone": "indigo",
+              "tags": ["Looped & Weight Space"],
+              "hook": "Two new architectural primitives stop norm spikes, directional collapse, and static-block interference across recurrent depth passes.",
+              "primer_topic": "The Read-Write Bottleneck in Recurrent-Depth Transformers",
+              "primer": "Recent looped transformers use Attention Residuals to selectively read from earlier loop states, fixing simple additive drift. Yet two subtler failures remain: first, once a pass writes its hidden state, that block stays frozen while later loops evolve ('abrupt readout shifts'); second, passing inputs repeatedly through identical attention weights produces highly aligned updates that cause norm spikes and directional collapse unless the write path itself is constrained.",
+              "writeup": "Two December papers tackle opposite sides of this read-write loop. HelixLoop (Zhejiang University) flanks a standard causal attention core with unshared prelude/coda layers and identity-initialized Loop Transition Blocks (LTBs) that form a read-write dual stream—rescaling completed pass blocks against the cumulative trajectory while keeping every block readable via AttnRes. At 370M scale, HelixLoop's 36-layer local variant matches a 48-layer ARLoop-SW baseline's validation loss with 22.6% fewer FLOPs, 25% less KV cache, 14.4% lower decode latency, and 100% 4-pass 2k Passkey recall. Complementing this on the write side, DeltaLoop (SJTU, Tsinghua, Shanghai AI Lab et al.) inserts a tiny write-control module (<0.1% params, ~0.2% FLOPs) before W_O combining context normalization, soft orthogonalization against the prior pass, and bounded per-head norm gating—delivering 1.51x IsoFLOPs compute efficiency and lower validation loss than mHC with just +0.36M added params vs. +2.95M.",
+              "why": "Gives looped-transformer builders concrete, low-overhead architectural blocks—read-write LTBs and orthogonalized write gates—that cut FLOPs and KV memory while stabilizing deep recurrence.",
+              "links": [
+                { "label": "HelixLoop arXiv", "url": "https://arxiv.org/abs/2612.24497" },
+                { "label": "DeltaLoop arXiv", "url": "https://arxiv.org/abs/2612.22671" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "2026-12-14",
       "date_label": "December 14, 2026",
       "window": "Dec 10–14, 2026",

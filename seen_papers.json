@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-16",
   "papers": [
     {
       "id": "2612.13385",
@@ -45,6 +45,71 @@
       "id": "2612.00568",
       "title": "Quantization Everywhere with Rotated Fourier Surrogate",
       "date_covered": "2026-12-14"
+    },
+    {
+      "id": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "title": "OpenAI GPT-6.3 Astra",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "title": "Thinking Machines Lab Inkling 2 Mini & Inkling-2-Mini-Base",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+      "title": "Kimi K3.1 Pro on GitHub Copilot & MiniMax M4 High-speed",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "title": "Interconnects: Can you trust Hugging Face downloads as a metric of success?",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.21487",
+      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.24280",
+      "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.24800",
+      "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.21257",
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.22806",
+      "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.21970",
+      "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.22773",
+      "title": "Weight-Space Programming Needs a Standard Library",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.24497",
+      "title": "HelixLoop: Scaling Looped Transformers with Loop Transition Blocks",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.22671",
+      "title": "DeltaLoop: Controlling Residual Writes in Looped Transformers",
+      "date_covered": "2026-12-16"
     }
   ]
 }
