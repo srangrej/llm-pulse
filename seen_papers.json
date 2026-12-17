@@ -110,6 +110,41 @@
       "id": "2612.22671",
       "title": "DeltaLoop: Controlling Residual Writes in Looped Transformers",
       "date_covered": "2026-12-16"
+    },
+    {
+      "id": "https://openai.com/index/meet-skydive/",
+      "title": "OpenAI Skydive: Realtime Computer Use",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "https://allenai.org/blog/training-the-next-olmo-with-google-cloud-tpus",
+      "title": "AI2 Training Next-Gen Olmo with Google Cloud TPUs",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "title": "NVIDIA Nemotron 3.5 Decision 8B & Gemini Decision 2",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.19411",
+      "title": "Beyond the Reward Curve: Profiling and Predicting the Systems Cost of RL Post-Training",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.14417",
+      "title": "Large Language Models Can Edit Robot Policies in Weight Space (EDIT)",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.17230",
+      "title": "Weight Space Misfolding",
+      "date_covered": "2026-12-16"
+    },
+    {
+      "id": "2612.08401",
+      "title": "Unleashing the Intuition Potential of Looped Reasoning Models with Memory-Based Steering",
+      "date_covered": "2026-12-16"
     }
   ]
 }
